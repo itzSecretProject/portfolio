@@ -29,7 +29,6 @@ npm run preview  # preview the production build
 - **Motion** — a short intro once per tab that never waits for the page to load, CSS hero reveal and scroll reveals driven by `IntersectionObserver`. Content stays visible if JavaScript doesn't run.
 - **Animated nav** — a white pill slides between sections as you scroll.
 - **i18n** — auto-detects the device language (Español / English / Français / العربية). Arabic switches to RTL.
-- **Dynamic age** — birthday 17 July; the age updates itself every year (no manual edits).
 - **Fully responsive** — phone, tablet, laptop, iOS/Android. Mobile menu, touch-safe interactions, `svh` units.
 - **SEO** — meta tags, Open Graph, Twitter cards, JSON-LD (`ProfessionalService`), `robots.txt`, `sitemap.xml`.
 

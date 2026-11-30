@@ -7,7 +7,7 @@ export const translations = {
     "nav.skip": "Skip to content",
     "nav.work": "Work", "nav.about": "About", "nav.pricing": "Pricing", "nav.contact": "Contact",
     "nav.cta": "Free demo",
-    "hero.meta": "I'm itz_Secret, a {age}-year-old full-stack developer.",
+    "hero.meta": "I'm itz_Secret, a full-stack developer.",
     "hero.h1a": "Websites for small businesses.",
     "hero.h1b": "Designed, built and hosted by me.",
     "hero.sub": "You get a free working demo of your site first. If you like it, it goes live on your own domain with hosting included, from €200.",
@@ -52,7 +52,7 @@ export const translations = {
     "nav.skip": "Saltar al contenido",
     "nav.work": "Proyectos", "nav.about": "Sobre mí", "nav.pricing": "Precios", "nav.contact": "Contacto",
     "nav.cta": "Demo gratis",
-    "hero.meta": "Soy itz_Secret, desarrollador full stack de {age} años.",
+    "hero.meta": "Soy itz_Secret, desarrollador full stack.",
     "hero.h1a": "Webs para pequeños negocios.",
     "hero.h1b": "Diseñadas, programadas y alojadas por mí.",
     "hero.sub": "Primero recibes una demo funcional de tu web, gratis. Si te gusta, se publica en tu propio dominio con el hosting incluido, desde 200 €.",
@@ -97,7 +97,7 @@ export const translations = {
     "nav.skip": "Aller au contenu",
     "nav.work": "Projets", "nav.about": "À propos", "nav.pricing": "Tarifs", "nav.contact": "Contact",
     "nav.cta": "Démo gratuite",
-    "hero.meta": "Je suis itz_Secret, développeur full stack de {age} ans.",
+    "hero.meta": "Je suis itz_Secret, développeur full stack.",
     "hero.h1a": "Des sites web pour les petites entreprises.",
     "hero.h1b": "Conçus, codés et hébergés par moi.",
     "hero.sub": "Vous recevez d'abord une démo fonctionnelle de votre site, gratuitement. S'il vous plaît, il est mis en ligne sur votre propre domaine, hébergement inclus, à partir de 200 €.",
@@ -142,7 +142,7 @@ export const translations = {
     "nav.skip": "انتقل إلى المحتوى",
     "nav.work": "الأعمال", "nav.about": "نبذة", "nav.pricing": "الأسعار", "nav.contact": "تواصل",
     "nav.cta": "نسخة تجريبية مجانية",
-    "hero.meta": "أنا itz_Secret، مطوّر Full Stack عمري {age} سنة.",
+    "hero.meta": "أنا itz_Secret، مطوّر Full Stack.",
     "hero.h1a": "مواقع إلكترونية للمشاريع الصغيرة.",
     "hero.h1b": "أصمّمها وأبرمجها وأستضيفها بنفسي.",
     "hero.sub": "تحصل أولاً على نسخة تجريبية تعمل من موقعك، مجاناً. إن أعجبتك، يُنشر الموقع على نطاقك الخاص مع الاستضافة، ابتداءً من 200 €.",
@@ -195,13 +195,13 @@ export function detectLang() {
   return "en";
 }
 
-export function applyLang(lang, values) {
+export function applyLang(lang) {
   const dict = translations[lang] || translations.en;
   document.documentElement.lang = lang;
   document.documentElement.dir = dict.dir || "ltr";
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
-    if (dict[key] != null) el.textContent = dict[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+    if (dict[key] != null) el.textContent = dict[key];
   });
   return lang;
 }
