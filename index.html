@@ -4,45 +4,38 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
 
-    <!-- ===== Security ===== -->
-    <!-- Static site: no backend, no database, no SQL → SQL injection is impossible.
-         CSP locks down what can run/load; scripts only from our own origin (blocks injected/XSS scripts). -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" />
+    <!-- Static site: scripts only from this origin, no inline code. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
-    <!-- ===== SEO ===== -->
-    <title>itz_Secret Project — Full Stack Developer | Web Design & Development</title>
-    <meta name="description" content="itz_Secret Project — Full Stack Developer. Custom websites with SEO, hosting and domain included. Free demo first: see your site live before you pay. From €200." />
-    <meta name="keywords" content="full stack developer, web design, web development, SEO, custom website, freelance developer, React, Next.js, hosting included, domain included" />
+    <title>itz_Secret Project — Websites for small businesses</title>
+    <meta name="description" content="Websites for small businesses, designed, built and hosted by itz_Secret Project. See a free working demo of your site before you pay. From €200, domain and hosting included." />
     <meta name="author" content="itz_Secret Project" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://itzsecretproject.com/" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="itz_Secret Project" />
-    <meta property="og:title" content="itz_Secret Project — Full Stack Developer" />
-    <meta property="og:description" content="Custom websites with SEO, hosting and domain included. Free demo first — see your site live before you pay." />
+    <meta property="og:title" content="itz_Secret Project — Websites for small businesses" />
+    <meta property="og:description" content="See a free working demo of your site before you pay. From €200, domain and hosting included." />
     <meta property="og:image" content="https://itzsecretproject.com/logo.png" />
     <meta property="og:url" content="https://itzsecretproject.com/" />
-
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="itz_Secret Project — Full Stack Developer" />
-    <meta name="twitter:description" content="Custom websites with SEO, hosting and domain included. Free demo first." />
+    <meta name="twitter:title" content="itz_Secret Project — Websites for small businesses" />
+    <meta name="twitter:description" content="See a free working demo of your site before you pay. From €200." />
     <meta name="twitter:image" content="https://itzsecretproject.com/logo.png" />
 
-    <link rel="icon" href="/logo.png" />
+    <link rel="icon" href="/logo-64.png" />
     <link rel="apple-touch-icon" href="/logo.png" />
 
-    <!-- Structured data for rich SEO results -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
       "name": "itz_Secret Project",
-      "description": "Full Stack Developer building custom websites with SEO, hosting and domain included.",
+      "description": "Websites for small businesses, with a free demo first. Domain and hosting included.",
       "url": "https://itzsecretproject.com/",
       "image": "https://itzsecretproject.com/logo.png",
       "email": "itzsecretproject@gmail.com",
@@ -56,254 +49,195 @@
     }
     </script>
 
+    <script src="/intro.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
-    <div class="grain" aria-hidden="true"></div>
 
-    <div id="loader">
-      <div class="loader-mark"><img src="/logo.png" alt="" /></div>
-      <div class="loader-bar"><span></span></div>
+    <div class="intro" aria-hidden="true">
+      <div class="intro-mark">
+        <img src="/logo-64.png" alt="" width="64" height="52" />
+        <span>itz_Secret</span>
+      </div>
     </div>
 
-    <!-- ===== Nav ===== -->
-    <header class="nav-wrap" id="nav">
-      <a class="brand" href="#home" data-magnetic aria-label="itz_Secret Project — home">
-        <img src="/logo.png" alt="itz_Secret Project logo" width="30" height="30" />
+    <a class="skip" href="#work" data-i18n="nav.skip">Skip to content</a>
+
+    <header class="nav">
+      <a class="brand" href="#home" aria-label="itz_Secret Project, back to top">
+        <img src="/logo-64.png" alt="" width="28" height="23" />
         <span>itz_Secret</span>
       </a>
-
-      <nav class="nav-pill" aria-label="Primary">
-        <span class="nav-indicator" aria-hidden="true"></span>
-        <a href="#home" class="active" data-i18n="nav.home">Home</a>
-        <a href="#about" data-i18n="nav.about">About</a>
+      <nav class="nav-pill" aria-label="Sections">
         <a href="#work" data-i18n="nav.work">Work</a>
+        <a href="#about" data-i18n="nav.about">About</a>
         <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
-
-      <div class="nav-right">
-        <a class="btn btn-light hire-btn" href="#contact" data-magnetic data-i18n="nav.hire">Hire Me</a>
-        <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
-          <span></span><span></span>
-        </button>
-      </div>
+      <a class="btn btn-light nav-cta" href="#contact" data-i18n="nav.cta">Free demo</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span>
+      </button>
     </header>
 
-    <!-- ===== Mobile menu ===== -->
-    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-      <a href="#home" data-i18n="nav.home">Home</a>
-      <a href="#about" data-i18n="nav.about">About</a>
+    <div class="mobile-menu" id="mobile-menu">
       <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#about" data-i18n="nav.about">About</a>
       <a href="#pricing" data-i18n="nav.pricing">Pricing</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </div>
 
     <main>
-      <!-- ===== HERO ===== -->
-      <section id="home" class="hero">
+      <section id="home" class="hero wrap">
+        <p class="hero-meta rise" style="--d: 0s">
+          <span class="dot" aria-hidden="true"></span>
+          <span>itz_Secret</span>
+          <span class="sep" aria-hidden="true">/</span>
+          <span><span id="age">15</span> <span data-i18n="hero.age">years old</span></span>
+          <span class="sep sep-role" aria-hidden="true">/</span>
+          <span class="role" data-i18n="hero.role">Full-stack developer</span>
+        </p>
         <h1 class="hero-title">
-          <span class="line"><span data-i18n="hero.l1">FULL STACK</span></span>
-          <span class="line"><span data-i18n="hero.l2">DEVELOPER</span></span>
+          <span class="rise" style="--d: 0.08s" data-i18n="hero.h1a">Websites for small businesses.</span>
+          <span class="rise muted" style="--d: 0.16s" data-i18n="hero.h1b">Designed, built and hosted by me.</span>
         </h1>
-
-        <div class="hero-grid">
-          <div class="hero-intro reveal">
-            <h2 class="hero-name"><i class="spark"></i> <span data-i18n="hero.name">itz_Secret Project</span></h2>
-            <p class="hero-meta"><span id="age">14</span> <span data-i18n="hero.age">years old</span> · <span data-i18n="hero.role">Full Stack Developer</span></p>
-            <p data-i18n="hero.intro">Passionate Full Stack Developer crafting fast, reliable products end to end.</p>
-            <a class="btn btn-outline" href="#work" data-magnetic data-i18n="hero.cv">View Work</a>
-          </div>
-
-          <div class="hero-aside reveal">
-            <h3 class="hero-tag"><i class="spark"></i> <span data-i18n="hero.tag">Digital Craftsmanship</span></h3>
-            <p data-i18n="hero.aside">React, Next.js, Node, TypeScript, Postgres and a love for motion.</p>
-            <div class="stats">
-              <div class="stat">
-                <strong data-count="150" data-suffix="+">0</strong>
-                <span data-i18n="hero.stat1">Projects Shipped</span>
-              </div>
-              <div class="stat-divider"></div>
-              <div class="stat">
-                <strong data-count="99" data-suffix="%">0</strong>
-                <span data-i18n="hero.stat2">Client Satisfaction</span>
-              </div>
-            </div>
-          </div>
+        <p class="hero-sub rise" style="--d: 0.26s" data-i18n="hero.sub">You get a free working demo of your site first. If you like it, it goes live on your own domain with hosting included, from €200.</p>
+        <div class="hero-actions rise" style="--d: 0.34s">
+          <a class="btn btn-light" href="#contact" data-i18n="hero.cta1">Get a free demo</a>
+          <a class="btn btn-ghost" href="#work" data-i18n="hero.cta2">See my work</a>
         </div>
       </section>
 
-      <!-- ===== ABOUT ===== -->
-      <section id="about" class="section">
-        <div class="section-head">
-          <p class="eyebrow"><i class="spark"></i> <span data-i18n="about.eyebrow">About</span></p>
-          <h2 class="section-title reveal-up" data-i18n="about.title">
-            Engineering products that feel as good as they perform.
-          </h2>
-        </div>
-        <div class="stack-grid">
-          <article class="card tilt reveal-up">
-            <h3 data-i18n="about.c1t">Frontend</h3>
-            <p data-i18n="about.c1d">React, Next.js, TypeScript, GSAP & Three.js.</p>
-            <ul><li>React / Next.js</li><li>TypeScript</li><li>Tailwind / GSAP</li><li>WebGL / Three.js</li></ul>
-          </article>
-          <article class="card tilt reveal-up">
-            <h3 data-i18n="about.c2t">Backend</h3>
-            <p data-i18n="about.c2d">Node, Go and Python services with clean APIs.</p>
-            <ul><li>Node / Express</li><li>Go / Python</li><li>REST / GraphQL</li><li>Postgres / Redis</li></ul>
-          </article>
-          <article class="card tilt reveal-up">
-            <h3 data-i18n="about.c3t">Infra & DX</h3>
-            <p data-i18n="about.c3d">Shipping with confidence — CI/CD, containers, edge deploys.</p>
-            <ul><li>Docker / K8s</li><li>AWS / Vercel</li><li>CI/CD</li><li>Testing</li></ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- ===== WORK ===== -->
-      <section id="work" class="section">
-        <div class="section-head">
-          <p class="eyebrow"><i class="spark"></i> <span data-i18n="work.eyebrow">Selected Work</span></p>
-          <h2 class="section-title reveal-up" data-i18n="work.title">Recent projects.</h2>
-        </div>
+      <section id="work" class="section wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal" data-i18n="work.eyebrow">Work</p>
+          <h2 class="section-title reveal" data-i18n="work.title">Recent projects</h2>
+        </header>
         <div class="work-grid">
-          <article class="work-card reveal-up">
-            <a class="work-link" href="https://github.com/itzSecretProject/price-glitch" target="_blank" rel="noopener" aria-labelledby="work-t1"></a>
+          <article class="work-card reveal" style="--i: 0">
+            <a class="work-link" href="https://github.com/itzSecretProject/Winter-Store" target="_blank" rel="noopener" aria-labelledby="work-t1"></a>
             <figure class="work-shot">
-              <img src="/work/priceglitch.jpg" width="1200" height="853" loading="lazy" decoding="async" alt="" />
+              <img src="/work/winter-800.jpg" srcset="/work/winter-800.jpg 800w, /work/winter.jpg 1200w" sizes="(min-width: 1040px) 550px, (min-width: 680px) 50vw, 100vw" width="800" height="500" loading="lazy" decoding="async" alt="" />
             </figure>
-            <div class="work-meta"><span>01</span><span data-i18n="work.c1">Tool</span></div>
-            <h3 id="work-t1" data-i18n="work.t1">PriceGlitch</h3>
-            <p data-i18n="work.d1">Finds pricing mistakes across six Amazon marketplaces by comparing each listing with its list price and the market median.</p>
+            <div class="work-meta"><span>01</span><span data-i18n="work.c1">E-commerce</span></div>
+            <h3 id="work-t1" data-i18n="work.t1">Winter Store</h3>
+            <p data-i18n="work.d1">A storefront for a winter clothing brand, with a snow shader background, a cart that survives a refresh and automatic language detection.</p>
             <div class="work-foot">
-              <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Scraper</span></div>
+              <ul class="tags"><li>React</li><li>three.js</li><li>GSAP</li></ul>
               <span class="work-go"><span data-i18n="work.code">Code</span> <i class="arrow" aria-hidden="true"></i></span>
             </div>
           </article>
-          <article class="work-card reveal-up">
-            <a class="work-link" href="https://github.com/itzSecretProject/Winter-Store" target="_blank" rel="noopener" aria-labelledby="work-t2"></a>
+          <article class="work-card reveal" style="--i: 1">
+            <a class="work-link" href="https://al-nour-islamic-app.vercel.app" target="_blank" rel="noopener" aria-labelledby="work-t2"></a>
             <figure class="work-shot">
-              <img src="/work/winter.jpg" width="1200" height="750" loading="lazy" decoding="async" alt="" />
+              <img src="/work/alnour-800.jpg" srcset="/work/alnour-800.jpg 800w, /work/alnour.jpg 1200w" sizes="(min-width: 1040px) 550px, (min-width: 680px) 50vw, 100vw" width="800" height="420" loading="lazy" decoding="async" alt="" />
             </figure>
-            <div class="work-meta"><span>02</span><span data-i18n="work.c2">E-commerce</span></div>
-            <h3 id="work-t2" data-i18n="work.t2">Winter Store</h3>
-            <p data-i18n="work.d2">A storefront for a winter clothing brand, with a snow shader background, a cart that survives a refresh and automatic language detection.</p>
+            <div class="work-meta"><span>02</span><span data-i18n="work.c2">Mobile app (PWA)</span></div>
+            <h3 id="work-t2" data-i18n="work.t2">Al Nour</h3>
+            <p data-i18n="work.d2">Prayer times calculated on the device, a Quran reader, a Qibla compass and a notification for each prayer. It works offline once installed.</p>
             <div class="work-foot">
-              <div class="tags"><span>React</span><span>three.js</span><span>GSAP</span></div>
-              <span class="work-go"><span data-i18n="work.code">Code</span> <i class="arrow" aria-hidden="true"></i></span>
-            </div>
-          </article>
-          <article class="work-card reveal-up">
-            <a class="work-link" href="https://al-nour-islamic-app.vercel.app" target="_blank" rel="noopener" aria-labelledby="work-t3"></a>
-            <figure class="work-shot">
-              <img src="/work/alnour.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="" />
-            </figure>
-            <div class="work-meta"><span>03</span><span data-i18n="work.c3">Mobile app (PWA)</span></div>
-            <h3 id="work-t3" data-i18n="work.t3">Al Nour</h3>
-            <p data-i18n="work.d3">Prayer times calculated on the device, a Quran reader, a Qibla compass and a notification for each prayer. It works offline once installed.</p>
-            <div class="work-foot">
-              <div class="tags"><span>TypeScript</span><span>PWA</span><span>Offline</span></div>
+              <ul class="tags"><li>TypeScript</li><li>PWA</li><li>Offline</li></ul>
               <span class="work-go"><span data-i18n="work.live">Live site</span> <i class="arrow" aria-hidden="true"></i></span>
             </div>
           </article>
         </div>
-        <a class="work-more reveal-up" href="https://github.com/itzSecretProject?tab=repositories" target="_blank" rel="noopener">
+        <a class="link-pill reveal" href="https://github.com/itzSecretProject?tab=repositories" target="_blank" rel="noopener">
           <span data-i18n="work.more">More on GitHub</span> <i class="arrow" aria-hidden="true"></i>
         </a>
       </section>
 
-      <!-- ===== PRICING ===== -->
-      <section id="pricing" class="section pricing">
-        <h2 class="pricing-bg-title" data-parallax data-i18n="nav.pricing">Pricing</h2>
-        <div class="section-head">
-          <p class="eyebrow"><i class="spark"></i> <span data-i18n="price.eyebrow">Plans & Pricing</span></p>
-        </div>
-
-        <div class="pricing-grid">
-          <!-- Free demo -->
-          <article class="price-card reveal-up">
-            <div class="glow"></div>
-            <header>
-              <p class="plan-name" data-i18n="price.p1name">Free Demo</p>
-              <h3 class="price"><span data-i18n="price.p1price">Free</span><span class="per" data-i18n="price.p1per">/no commitment</span></h3>
-            </header>
-            <ul class="features">
-              <li><i class="check"></i> <span data-i18n="price.p1f1">A complete demo of your site</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p1f2">See it live before paying</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p1f3">No card, no commitment</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p1f4">If you love it, you keep it</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p1f5">Personalised to your brand</span></li>
-            </ul>
-            <a class="btn btn-dark full" href="#contact" data-i18n="price.p1cta">Get the Demo</a>
-          </article>
-
-          <!-- Website -->
-          <article class="price-card reveal-up">
-            <div class="glow"></div>
-            <header>
-              <p class="plan-name" data-i18n="price.p2name">Website</p>
-              <h3 class="price"><span data-i18n="price.p2price">€200</span><span class="per" data-i18n="price.p2per">/one-time</span></h3>
-            </header>
-            <ul class="features">
-              <li><i class="check"></i> <span data-i18n="price.p2f1">Full custom website built for you</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p2f2">Domain included (.com / .es)</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p2f3">Hosting included</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p2f4">SEO-optimised & responsive</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p2f5">Delivered ready to go live</span></li>
-            </ul>
-            <a class="btn btn-dark full" href="#contact" data-i18n="price.p2cta">Get Started</a>
-          </article>
-
-          <!-- Website + Care (featured) -->
-          <article class="price-card featured reveal-up">
-            <div class="glow"></div>
-            <header>
-              <p class="plan-name" data-i18n="price.p3name">Website + Care</p>
-              <h3 class="price"><span data-i18n="price.p3price">€200</span><span class="per" data-i18n="price.p3per">+ €50/mo</span></h3>
-            </header>
-            <ul class="features">
-              <li><i class="check"></i> <span data-i18n="price.p3f1">Everything in Website, plus:</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p3f2">Monthly SEO & marketing</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p3f3">Updates: images, fonts, text</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p3f4">Bug fixes handled by me</span></li>
-              <li><i class="check"></i> <span data-i18n="price.p3f5">Domain + hosting + care</span></li>
-            </ul>
-            <a class="btn btn-light full" href="#contact" data-i18n="price.p3cta">Get Started</a>
-          </article>
-        </div>
-
-        <div class="billing reveal">
-          <span data-i18n="price.billing">Billed monthly · cancel anytime</span>
+      <section id="about" class="section wrap about">
+        <header class="section-head">
+          <p class="eyebrow reveal" data-i18n="about.eyebrow">About</p>
+          <h2 class="section-title reveal" data-i18n="about.title">Mostly web. Sometimes a lot lower.</h2>
+        </header>
+        <div class="about-body">
+          <p class="reveal" data-i18n="about.body">Most of my work is websites and web apps in React, Next.js and TypeScript, with Node and PostgreSQL behind them. Outside of client work I do reverse engineering and low-level projects in C, C++ and Rust.</p>
+          <dl class="stack reveal">
+            <div>
+              <dt data-i18n="about.web">Web</dt>
+              <dd><ul class="tags"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>PostgreSQL</li><li>Prisma</li><li>Tailwind</li><li>three.js</li><li>Vercel</li></ul></dd>
+            </div>
+            <div>
+              <dt data-i18n="about.also">Also</dt>
+              <dd><ul class="tags"><li data-i18n="about.re">Reverse engineering</li><li>C / C++</li><li>Rust</li></ul></dd>
+            </div>
+          </dl>
         </div>
       </section>
 
-      <!-- ===== CONTACT ===== -->
-      <section id="contact" class="section contact">
-        <p class="eyebrow"><i class="spark"></i> <span data-i18n="contact.eyebrow">Let's build</span></p>
-        <h2 class="contact-title" data-i18n="contact.title">Have a project in mind?</h2>
-        <a class="btn btn-light btn-lg" href="mailto:itzsecretproject@gmail.com" data-magnetic data-i18n="contact.cta">
-          Start a conversation
-        </a>
-        <div class="contact-links">
-          <a href="mailto:itzsecretproject@gmail.com" data-i18n="contact.l1">Email</a>
-          <a href="https://github.com/itzSecretProject" target="_blank" rel="noopener" data-i18n="contact.l2">GitHub</a>
+      <section id="pricing" class="section wrap">
+        <header class="section-head">
+          <p class="eyebrow reveal" data-i18n="price.eyebrow">Pricing</p>
+          <h2 class="section-title reveal" data-i18n="price.title">Simple pricing. The demo comes first.</h2>
+        </header>
+
+        <ol class="steps">
+          <li class="reveal" style="--i: 0"><span class="step-n">01</span><h3 data-i18n="price.s1t">Tell me about your business</h3><p data-i18n="price.s1d">What you do, the style you like and any site you'd like yours to feel like.</p></li>
+          <li class="reveal" style="--i: 1"><span class="step-n">02</span><h3 data-i18n="price.s2t">I build a free demo</h3><p data-i18n="price.s2d">A working version of your site, made for your brand. No card, no commitment.</p></li>
+          <li class="reveal" style="--i: 2"><span class="step-n">03</span><h3 data-i18n="price.s3t">You decide</h3><p data-i18n="price.s3d">If you like it, it goes live on your own domain. If not, you owe nothing.</p></li>
+        </ol>
+
+        <div class="pricing-grid">
+          <article class="price-card reveal" style="--i: 0">
+            <p class="plan-name" data-i18n="price.p1name">Free Demo</p>
+            <p class="price"><span data-i18n="price.p1price">Free</span> <span class="per" data-i18n="price.p1per">/no commitment</span></p>
+            <ul class="features">
+              <li data-i18n="price.p1f1">A complete demo of your site</li>
+              <li data-i18n="price.p1f2">See it live before paying</li>
+              <li data-i18n="price.p1f3">No card, no commitment</li>
+              <li data-i18n="price.p1f4">If you love it, you keep it</li>
+              <li data-i18n="price.p1f5">Personalised to your brand</li>
+            </ul>
+            <a class="btn btn-ghost full" href="#contact" data-i18n="price.p1cta">Get the Demo</a>
+          </article>
+          <article class="price-card reveal" style="--i: 1">
+            <p class="plan-name" data-i18n="price.p2name">Website</p>
+            <p class="price"><span data-i18n="price.p2price">€200</span> <span class="per" data-i18n="price.p2per">/one-time</span></p>
+            <ul class="features">
+              <li data-i18n="price.p2f1">Full custom website built for you</li>
+              <li data-i18n="price.p2f2">Domain included (.com / .es — your choice)</li>
+              <li data-i18n="price.p2f3">Hosting included</li>
+              <li data-i18n="price.p2f4">SEO-optimised &amp; responsive</li>
+              <li data-i18n="price.p2f5">Delivered ready to go live</li>
+            </ul>
+            <a class="btn btn-ghost full" href="#contact" data-i18n="price.p2cta">Get Started</a>
+          </article>
+          <article class="price-card featured reveal" style="--i: 2">
+            <p class="plan-name" data-i18n="price.p3name">Website + Care</p>
+            <p class="price"><span data-i18n="price.p3price">€200</span> <span class="per" data-i18n="price.p3per">+ €50/mo</span></p>
+            <ul class="features">
+              <li data-i18n="price.p3f1">Everything in Website, plus:</li>
+              <li data-i18n="price.p3f2">Monthly SEO &amp; marketing to win clients</li>
+              <li data-i18n="price.p3f3">Updates: images, fonts, text &amp; content</li>
+              <li data-i18n="price.p3f4">Bug fixes &amp; issues handled by me</li>
+              <li data-i18n="price.p3f5">Domain + hosting + care included</li>
+            </ul>
+            <a class="btn btn-dark full" href="#contact" data-i18n="price.p3cta">Get Started</a>
+          </article>
         </div>
+        <p class="note reveal" data-i18n="price.billing">The care plan is billed monthly. Cancel anytime.</p>
+      </section>
+
+      <section id="contact" class="section wrap contact">
+        <p class="eyebrow reveal" data-i18n="contact.eyebrow">Contact</p>
+        <h2 class="contact-title reveal" data-i18n="contact.title">Have a project in mind?</h2>
+        <p class="contact-sub reveal" data-i18n="contact.sub">Tell me what your business does and I'll send you a free demo.</p>
+        <a class="btn btn-light btn-lg reveal" href="mailto:itzsecretproject@gmail.com" data-i18n="contact.cta">Email me</a>
+        <p class="contact-links reveal">
+          <a href="mailto:itzsecretproject@gmail.com" translate="no">itzsecretproject@gmail.com</a>
+          <a href="https://github.com/itzSecretProject" target="_blank" rel="noopener">GitHub</a>
+        </p>
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="brand">
-        <img src="/logo.png" alt="itz_Secret Project logo" width="24" height="24" />
-        <span>itz_Secret Project</span>
-      </div>
-      <p>© <span id="year"></span> itz_Secret Project — <span data-i18n="hero.role">Full Stack Developer</span></p>
+    <footer class="footer wrap">
+      <span class="brand"><img src="/logo-64.png" alt="" width="22" height="18" /> itz_Secret Project</span>
+      <span>© <span id="year">2026</span></span>
     </footer>
 
     <script type="module" src="/src/main.js"></script>

@@ -1,10 +1,10 @@
 # itz_Secret Project — Portfolio
 
-Full Stack Developer portfolio. Monochrome theme, WebGL background and motion.
+Portfolio for itz_Secret Project: websites for small businesses. Monochrome theme with a WebGL background.
 
 **Live:** [itzsecretportfolio.vercel.app](https://itzsecretportfolio.vercel.app/#contact)
 
-**Stack:** Vite · Three.js (GLSL shader background) · GSAP (ScrollTrigger).
+**Stack:** Vite and plain JavaScript, no runtime dependencies (about 8 KB of gzipped JS).
 
 ---
 
@@ -25,13 +25,13 @@ npm run preview  # preview the production build
 
 ## Features
 
-- **WebGL background** — animated monochrome light pools (GLSL shader) reacting to the pointer.
-- **Motion** — GSAP loader, hero reveal, scroll reveals, animated counters, magnetic buttons, 3D card tilt.
+- **WebGL background** — monochrome light pools in a plain WebGL shader, drawn at half resolution, paused when the tab is hidden and frozen for reduced motion.
+- **Motion** — a short intro once per tab that never waits for the page to load, CSS hero reveal and scroll reveals driven by `IntersectionObserver`. Content stays visible if JavaScript doesn't run.
 - **Animated nav** — a white pill slides between sections as you scroll.
-- **i18n** — auto-detects the device language (Español / English / Français / العربية). Arabic switches to RTL. Manual switch in the nav, persisted in `localStorage`.
+- **i18n** — auto-detects the device language (Español / English / Français / العربية). Arabic switches to RTL.
 - **Dynamic age** — birthday 17 July; the age updates itself every year (no manual edits).
 - **Fully responsive** — phone, tablet, laptop, iOS/Android. Mobile menu, touch-safe interactions, `svh` units.
-- **SEO** — meta tags, Open Graph, Twitter cards, JSON-LD (`ProfessionalService`), `robots.txt`, `sitemap.xml`, hreflang.
+- **SEO** — meta tags, Open Graph, Twitter cards, JSON-LD (`ProfessionalService`), `robots.txt`, `sitemap.xml`.
 
 ## Security
 
@@ -49,15 +49,18 @@ portfolio/
 ├── index.html        # markup, content, SEO & security meta
 ├── vercel.json       # security headers (Vercel)
 ├── public/
-│   ├── logo.png      # logo (transparent), favicon
+│   ├── logo.png      # logo (transparent), Open Graph image
+│   ├── logo-64.png   # favicon and nav logo
+│   ├── intro.js      # runs before first paint: enables reveals, plays the intro once per tab
+│   ├── work/         # project screenshots
 │   ├── _headers      # security headers (Netlify/Cloudflare)
 │   ├── robots.txt
 │   └── sitemap.xml
 └── src/
     ├── style.css     # monochrome design system
-    ├── three-bg.js   # WebGL shader background
+    ├── background.js # WebGL shader background
     ├── i18n.js       # languages (es/en/fr/ar) + detection
-    └── main.js       # GSAP animations & interactions
+    └── main.js       # reveals, nav, mobile menu, background start
 ```
 
 ## Customise
