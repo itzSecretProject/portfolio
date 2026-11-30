@@ -3,13 +3,13 @@ import { detectLang, applyLang } from "./i18n.js";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-applyLang(detectLang());
-
 const birth = new Date(2011, 6, 17);
 const now = new Date();
 const hadBirthday = now.getMonth() > birth.getMonth()
   || (now.getMonth() === birth.getMonth() && now.getDate() >= birth.getDate());
-document.getElementById("age").textContent = now.getFullYear() - birth.getFullYear() - (hadBirthday ? 0 : 1);
+const age = now.getFullYear() - birth.getFullYear() - (hadBirthday ? 0 : 1);
+
+applyLang(detectLang(), { age });
 document.getElementById("year").textContent = now.getFullYear();
 
 const revealer = new IntersectionObserver((entries) => {

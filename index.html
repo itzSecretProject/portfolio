@@ -93,14 +93,7 @@
 
     <main>
       <section id="home" class="hero wrap">
-        <p class="hero-meta rise" style="--d: 0s">
-          <span class="dot" aria-hidden="true"></span>
-          <span>itz_Secret</span>
-          <span class="sep" aria-hidden="true">/</span>
-          <span><span id="age">15</span> <span data-i18n="hero.age">years old</span></span>
-          <span class="sep sep-role" aria-hidden="true">/</span>
-          <span class="role" data-i18n="hero.role">Full-stack developer</span>
-        </p>
+        <p class="hero-meta rise" style="--d: 0s" data-i18n="hero.meta">I'm itz_Secret, a 15-year-old full-stack developer.</p>
         <h1 class="hero-title">
           <span class="rise" style="--d: 0.08s" data-i18n="hero.h1a">Websites for small businesses.</span>
           <span class="rise muted" style="--d: 0.16s" data-i18n="hero.h1b">Designed, built and hosted by me.</span>
@@ -113,17 +106,14 @@
       </section>
 
       <section id="work" class="section wrap">
-        <header class="section-head">
-          <p class="eyebrow reveal" data-i18n="work.eyebrow">Work</p>
-          <h2 class="section-title reveal" data-i18n="work.title">Recent projects</h2>
-        </header>
+        <h2 class="section-title reveal" data-i18n="work.title">Recent projects</h2>
         <div class="work-grid">
           <article class="work-card reveal" style="--i: 0">
             <a class="work-link" href="https://github.com/itzSecretProject/Winter-Store" target="_blank" rel="noopener" aria-labelledby="work-t1"></a>
             <figure class="work-shot">
               <img src="/work/winter-800.jpg" srcset="/work/winter-800.jpg 800w, /work/winter.jpg 1200w" sizes="(min-width: 1040px) 550px, (min-width: 680px) 50vw, 100vw" width="800" height="500" loading="lazy" decoding="async" alt="" />
             </figure>
-            <div class="work-meta"><span>01</span><span data-i18n="work.c1">E-commerce</span></div>
+            <p class="work-meta" data-i18n="work.c1">E-commerce</p>
             <h3 id="work-t1" data-i18n="work.t1">Winter Store</h3>
             <p data-i18n="work.d1">A storefront for a winter clothing brand, with a snow shader background, a cart that survives a refresh and automatic language detection.</p>
             <div class="work-foot">
@@ -136,7 +126,7 @@
             <figure class="work-shot">
               <img src="/work/alnour-800.jpg" srcset="/work/alnour-800.jpg 800w, /work/alnour.jpg 1200w" sizes="(min-width: 1040px) 550px, (min-width: 680px) 50vw, 100vw" width="800" height="420" loading="lazy" decoding="async" alt="" />
             </figure>
-            <div class="work-meta"><span>02</span><span data-i18n="work.c2">Mobile app (PWA)</span></div>
+            <p class="work-meta" data-i18n="work.c2">Mobile app (PWA)</p>
             <h3 id="work-t2" data-i18n="work.t2">Al Nour</h3>
             <p data-i18n="work.d2">Prayer times calculated on the device, a Quran reader, a Qibla compass and a notification for each prayer. It works offline once installed.</p>
             <div class="work-foot">
@@ -151,10 +141,7 @@
       </section>
 
       <section id="about" class="section wrap about">
-        <header class="section-head">
-          <p class="eyebrow reveal" data-i18n="about.eyebrow">About</p>
-          <h2 class="section-title reveal" data-i18n="about.title">Mostly web. Sometimes a lot lower.</h2>
-        </header>
+        <h2 class="section-title reveal" data-i18n="about.title">Mostly web. Sometimes a lot lower.</h2>
         <div class="about-body">
           <p class="reveal" data-i18n="about.body">Most of my work is websites and web apps in React, Next.js and TypeScript, with Node and PostgreSQL behind them. Outside of client work I do reverse engineering and low-level projects in C, C++ and Rust.</p>
           <dl class="stack reveal">
@@ -171,16 +158,9 @@
       </section>
 
       <section id="pricing" class="section wrap">
-        <header class="section-head">
-          <p class="eyebrow reveal" data-i18n="price.eyebrow">Pricing</p>
-          <h2 class="section-title reveal" data-i18n="price.title">Simple pricing. The demo comes first.</h2>
-        </header>
+        <h2 class="section-title reveal" data-i18n="price.title">Simple pricing. The demo comes first.</h2>
 
-        <ol class="steps">
-          <li class="reveal" style="--i: 0"><span class="step-n">01</span><h3 data-i18n="price.s1t">Tell me about your business</h3><p data-i18n="price.s1d">What you do, the style you like and any site you'd like yours to feel like.</p></li>
-          <li class="reveal" style="--i: 1"><span class="step-n">02</span><h3 data-i18n="price.s2t">I build a free demo</h3><p data-i18n="price.s2d">A working version of your site, made for your brand. No card, no commitment.</p></li>
-          <li class="reveal" style="--i: 2"><span class="step-n">03</span><h3 data-i18n="price.s3t">You decide</h3><p data-i18n="price.s3d">If you like it, it goes live on your own domain. If not, you owe nothing.</p></li>
-        </ol>
+        <p class="lead reveal" data-i18n="price.how">Tell me about your business and I'll build a free demo of your site. If you like it, it goes live on your own domain. If not, you owe nothing.</p>
 
         <div class="pricing-grid">
           <article class="price-card reveal" style="--i: 0">
@@ -224,7 +204,6 @@
       </section>
 
       <section id="contact" class="section wrap contact">
-        <p class="eyebrow reveal" data-i18n="contact.eyebrow">Contact</p>
         <h2 class="contact-title reveal" data-i18n="contact.title">Have a project in mind?</h2>
         <p class="contact-sub reveal" data-i18n="contact.sub">Tell me what your business does and I'll send you a free demo.</p>
         <a class="btn btn-light btn-lg reveal" href="mailto:itzsecretproject@gmail.com" data-i18n="contact.cta">Email me</a>

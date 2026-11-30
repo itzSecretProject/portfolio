@@ -156,14 +156,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 
 /* ---------- shared section type ---------- */
 .section { padding-block: clamp(72px, 11vw, 136px); }
-.section-head { display: grid; gap: 14px; margin-bottom: 48px; }
-.eyebrow {
-  display: inline-flex; align-items: center; gap: 10px;
-  font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--muted-2);
-}
-.eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; }
 .section-title {
+  margin-bottom: 48px;
   font-size: clamp(30px, 4.4vw, 52px); font-weight: 600;
   line-height: 1.05; letter-spacing: -0.03em;
   max-width: 20ch; text-wrap: balance;
@@ -180,13 +174,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   display: flex; flex-direction: column; justify-content: center;
   padding-block: 128px 88px;
 }
-.hero-meta {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  font-family: var(--mono); font-size: 13px; color: var(--muted);
-}
-.hero-meta .dot { width: 7px; height: 7px; border-radius: 50%; background: #fff; }
-.hero-meta .sep { color: var(--muted-2); }
-#age { color: var(--text); }
+.hero-meta { font-size: clamp(15px, 1.4vw, 17px); color: var(--muted); }
 .hero-title {
   margin: 28px 0 26px;
   font-size: clamp(40px, 7.2vw, 92px); font-weight: 600;
@@ -221,7 +209,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   .work-card:hover .work-shot img { filter: none; transform: scale(1.03); }
 }
 .work-meta {
-  display: flex; justify-content: space-between; margin-bottom: 10px;
+  margin-bottom: 10px;
   font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--muted-2);
 }
@@ -240,7 +228,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 
 /* ---------- about ---------- */
 .about { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: start; }
-.about .section-head { margin-bottom: 0; }
+.about .section-title { margin-bottom: 0; }
 .about-body > p { font-size: clamp(17px, 1.6vw, 20px); color: var(--text-2); max-width: 52ch; }
 .stack { display: grid; gap: 22px; margin-top: 36px; }
 .stack dt {
@@ -249,11 +237,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 }
 
 /* ---------- pricing ---------- */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
-.steps li { padding-top: 18px; border-top: 1px solid var(--line-2); }
-.step-n { font-family: var(--mono); font-size: 12px; color: var(--muted-2); }
-.steps h3 { margin: 8px 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
-.steps p { font-size: 15px; color: var(--muted); }
+#pricing .section-title { margin-bottom: 18px; }
+.lead { max-width: 58ch; margin-bottom: 44px; font-size: clamp(17px, 1.6vw, 19px); color: var(--muted); }
 
 .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .price-card {
@@ -285,9 +270,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
 
 /* ---------- contact ---------- */
 .contact { text-align: center; }
-.contact .eyebrow { justify-content: center; }
 .contact-title {
-  margin: 18px auto; max-width: 16ch;
+  margin: 0 auto 18px; max-width: 16ch;
   font-size: clamp(40px, 7vw, 88px); font-weight: 600;
   line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance;
 }
@@ -311,7 +295,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   .nav-pill, .nav-cta { display: none; }
   .menu-btn { display: flex; }
   .about { grid-template-columns: 1fr; gap: 28px; }
-  .steps { grid-template-columns: 1fr; gap: 20px; }
   .pricing-grid { grid-template-columns: 1fr; max-width: 520px; }
 }
 @media (max-width: 680px) {
@@ -319,10 +302,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid #fff; outline-offset:
   .hero { padding-block: 112px 64px; }
   .price-card { padding: 24px; }
   .footer { flex-direction: column; text-align: center; }
-}
-@media (max-width: 480px) {
-  .hero-meta .sep-role { display: none; }
-  .hero-meta .role { flex-basis: 100%; }
 }
 
 /* ---------- right to left ---------- */
